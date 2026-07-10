@@ -1,0 +1,6 @@
+{% extends 'base.html.twig' %}
+{% block title %}Modifier location — MarCar{% endblock %}
+{% block page_title %}<i class="bi bi-pencil"></i> Modifier location #{{ location.id }}{% endblock %}
+{% block body %}
+    {{ include('location/_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,26 @@
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <div class="alert alert-info small">
+            <i class="bi bi-info-circle"></i> Le prix par jour et le montant total sont calculés automatiquement à partir de la voiture et des dates choisies.
+        </div>
+        {{ form_start(form) }}
+        <div class="row g-3">
+            <div class="col-md-6">{{ form_label(form.voiture) }} {{ form_widget(form.voiture) }}</div>
+            <div class="col-md-6">{{ form_label(form.client) }} {{ form_widget(form.client) }}</div>
+
+            <div class="col-md-6">{{ form_label(form.dateDebut) }} {{ form_widget(form.dateDebut) }}</div>
+            <div class="col-md-6">{{ form_label(form.dateFin) }} {{ form_widget(form.dateFin) }}</div>
+
+            <div class="col-md-6">{{ form_label(form.lieuPriseEnCharge) }} {{ form_widget(form.lieuPriseEnCharge) }}</div>
+            <div class="col-md-6">{{ form_label(form.lieuRetour) }} {{ form_widget(form.lieuRetour) }}</div>
+
+            <div class="col-md-6">{{ form_label(form.caution) }} {{ form_widget(form.caution) }}</div>
+        </div>
+
+        <div class="mt-4">
+            <button class="btn btn-mc"><i class="bi bi-check-lg"></i> Enregistrer</button>
+            <a href="{{ path('app_location_index') }}" class="btn btn-outline-secondary">Annuler</a>
+        </div>
+        {{ form_end(form) }}
+    </div>
+</div>

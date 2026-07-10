@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion — MarCar{% endblock %}
+
+{% block body_login %}
+<div class="d-flex align-items-center justify-content-center" style="min-height:100vh;">
+    <div class="card shadow-lg border-0" style="width:100%; max-width:420px;">
+        <div class="card-body p-5">
+            <div class="text-center mb-4">
+                <i class="bi bi-car-front-fill" style="font-size:3rem; color:var(--mc-primary);"></i>
+                <h3 class="mt-2 mb-0" style="color:var(--mc-dark); font-weight:700;">Mar<span style="color:var(--mc-accent);">Car</span></h3>
+                <p class="text-muted small">Espace responsable — Location de voitures</p>
+            </div>
+
+            {% if error %}
+                <div class="alert alert-danger py-2">
+                    <i class="bi bi-exclamation-triangle"></i> Identifiants invalides.
+                </div>
+            {% endif %}
+
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input type="email" name="email" value="{{ last_username }}" class="form-control" required autofocus>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mot de passe</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                </div>
+
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                <button class="btn btn-mc w-100 py-2 mt-2" type="submit">
+                    <i class="bi bi-box-arrow-in-right"></i> Se connecter
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

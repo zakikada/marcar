@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+{% block title %}Modifier voiture — MarCar{% endblock %}
+{% block page_title %}<i class="bi bi-pencil"></i> Modifier : {{ voiture.marque }} {{ voiture.modele }}{% endblock %}
+{% block body %}
+    {% if voiture.photo %}
+        <div class="mb-3">
+            <img src="{{ asset('uploads/voitures/' ~ voiture.photo) }}" style="height:120px; border-radius:8px;" alt="photo actuelle">
+        </div>
+    {% endif %}
+    {{ include('voiture/_form.html.twig') }}
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+{% block title %}Clients — MarCar{% endblock %}
+{% block page_title %}<i class="bi bi-people"></i> Clients{% endblock %}
+
+{% block body %}
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-2 align-items-center">
+            <div class="col-md-8">
+                <input type="text" name="q" id="searchInput" value="{{ q }}" class="form-control" placeholder="Nom, prénom, CIN, téléphone..." autocomplete="off">
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-mc w-100"><i class="bi bi-search"></i> Filtrer</button>
+            </div>
+            <div class="col-md-2">
+                <a href="{{ path('app_client_new') }}" class="btn btn-outline-success w-100"><i class="bi bi-plus-lg"></i> Nouveau</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Client</th><th>CIN</th><th>Permis</th><th>Téléphone</th><th>Ville</th><th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for client in clients %}
+                <tr class="client-item" data-search="{{ (client.prenom ~ ' ' ~ client.nom ~ ' ' ~ client.cin ~ ' ' ~ client.telephone ~ ' ' ~ client.ville)|lower }}">
+                    <td>
+                        <div class="d-flex align-items-center gap-2">
+                            <div class="mc-avatar" style="width:34px;height:34px;font-size:.8rem;">{{ client.prenom|first|upper }}{{ client.nom|first|upper }}</div>
+                            <div>
+                                <div class="fw-semibold">{{ client.prenom }} {{ client.nom }}</div>
+                                <div class="text-muted small">{{ client.email|default('—') }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>{{ client.cin }}</td>
+                    <td>{{ client.numeroPermis }}</td>
+                    <td>{{ client.telephone }}</td>
+                    <td>{{ client.ville }}</td>
+                    <td class="text-end">
+                        <a href="{{ path('app_client_show', {id: client.id}) }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-eye"></i></a>
+                        <a href="{{ path('app_client_edit', {id: client.id}) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form method="post" action="{{ path('app_client_delete', {id: client.id}) }}" onsubmit="return confirm('Supprimer ce client ?');" class="d-inline">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ client.id) }}">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">Aucun client enregistré.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="d-flex justify-content-center mt-4">
+    {{ knp_pagination_render(clients) }}
+</div>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+    const input = document.getElementById('searchInput');
+    const rows = document.querySelectorAll('.client-item');
+
+    input.addEventListener('input', function () {
+        const terme = this.value.toLowerCase().trim();
+        rows.forEach(function (row) {
+            const texte = row.dataset.search;
+            row.style.display = texte.includes(terme) ? '' : 'none';
+        });
+    });
+</script>
+{% endblock %}

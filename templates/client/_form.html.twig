@@ -1,0 +1,28 @@
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        {{ form_start(form) }}
+        <div class="row g-3">
+            <div class="col-md-6">{{ form_label(form.nom) }} {{ form_widget(form.nom) }}</div>
+            <div class="col-md-6">{{ form_label(form.prenom) }} {{ form_widget(form.prenom) }}</div>
+
+            <div class="col-md-6">{{ form_label(form.cin) }} {{ form_widget(form.cin) }}</div>
+            <div class="col-md-6">{{ form_label(form.dateNaissance) }} {{ form_widget(form.dateNaissance) }}</div>
+
+            <div class="col-md-6">{{ form_label(form.numeroPermis) }} {{ form_widget(form.numeroPermis) }}</div>
+            <div class="col-md-6">{{ form_label(form.dateDelivrancePermis) }} {{ form_widget(form.dateDelivrancePermis) }}</div>
+
+            <div class="col-md-6">{{ form_label(form.telephone) }} {{ form_widget(form.telephone) }}</div>
+            <div class="col-md-6">{{ form_label(form.email) }} {{ form_widget(form.email) }}</div>
+
+            <div class="col-md-6">{{ form_label(form.adresse) }} {{ form_widget(form.adresse) }}</div>
+            <div class="col-md-3">{{ form_label(form.ville) }} {{ form_widget(form.ville) }}</div>
+            <div class="col-md-3">{{ form_label(form.nationalite) }} {{ form_widget(form.nationalite) }}</div>
+        </div>
+
+        <div class="mt-4">
+            <button class="btn btn-mc"><i class="bi bi-check-lg"></i> Enregistrer</button>
+            <a href="{{ path('app_client_index') }}" class="btn btn-outline-secondary">Annuler</a>
+        </div>
+        {{ form_end(form) }}
+    </div>
+</div>

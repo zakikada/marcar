@@ -1,0 +1,95 @@
+{% extends 'base.html.twig' %}
+{% block title %}Voitures — MarCar{% endblock %}
+{% block page_title %}<i class="bi bi-car-front"></i> Parc automobile{% endblock %}
+
+{% block body %}
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-2 align-items-center">
+            <div class="col-md-5">
+                <input type="text" name="q" id="searchInput" value="{{ q }}" class="form-control" placeholder="Marque, modèle, immatriculation..." autocomplete="off">
+            </div>
+            <div class="col-md-3">
+                <select name="statut" class="form-select">
+                    <option value="">Tous les statuts</option>
+                    <option value="Disponible" {{ statut == 'Disponible' ? 'selected' }}>Disponible</option>
+                    <option value="Louée" {{ statut == 'Louée' ? 'selected' }}>Louée</option>
+                    <option value="Maintenance" {{ statut == 'Maintenance' ? 'selected' }}>Maintenance</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-mc w-100"><i class="bi bi-search"></i> Filtrer</button>
+            </div>
+            <div class="col-md-2">
+                <a href="{{ path('app_voiture_new') }}" class="btn btn-outline-success w-100"><i class="bi bi-plus-lg"></i> Nouvelle</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for voiture in voitures %}
+    <div class="col-md-6 col-lg-4 voiture-item" data-search="{{ (voiture.marque ~ ' ' ~ voiture.modele ~ ' ' ~ voiture.immatriculation ~ ' ' ~ voiture.categorie.nom ~ ' ' ~ voiture.statut)|lower }}">
+        <div class="card border-0 shadow-sm h-100">
+            {% if voiture.photo %}
+                <img src="{{ asset('uploads/voitures/' ~ voiture.photo) }}" class="card-img-top" style="height:180px; object-fit:cover;" alt="{{ voiture.marque }}">
+            {% else %}
+                <div class="d-flex align-items-center justify-content-center bg-light" style="height:180px;">
+                    <i class="bi bi-car-front text-secondary" style="font-size:3rem;"></i>
+                </div>
+            {% endif %}
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h5 class="mb-1">{{ voiture.marque }} {{ voiture.modele }}</h5>
+                    {% set color = {'Disponible':'success','Louée':'warning','Maintenance':'danger'} %}
+                    <span class="badge bg-{{ color[voiture.statut] ?? 'secondary' }}">{{ voiture.statut }}</span>
+                </div>
+                <p class="text-muted small mb-2">
+                    <i class="bi bi-upc-scan"></i> {{ voiture.immatriculation }} · {{ voiture.categorie.nom }}
+                </p>
+                <div class="d-flex flex-wrap gap-2 small text-muted mb-3">
+                    <span><i class="bi bi-fuel-pump"></i> {{ voiture.carburant }}</span>
+                    <span><i class="bi bi-gear"></i> {{ voiture.transmission }}</span>
+                    <span><i class="bi bi-people"></i> {{ voiture.nombrePlaces }} pl.</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold" style="color:var(--mc-primary);">{{ voiture.prixParJour }} MAD/jour</span>
+                    <div class="btn-group btn-group-sm">
+                        <a href="{{ path('app_voiture_show', {id: voiture.id}) }}" class="btn btn-outline-secondary"><i class="bi bi-eye"></i></a>
+                        <a href="{{ path('app_voiture_edit', {id: voiture.id}) }}" class="btn btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form method="post" action="{{ path('app_voiture_delete', {id: voiture.id}) }}" onsubmit="return confirm('Supprimer cette voiture ?');" class="d-inline">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ voiture.id) }}">
+                            <button class="btn btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">Aucune voiture enregistrée. <a href="{{ path('app_voiture_new') }}">Ajouter la première</a>.</div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="d-flex justify-content-center mt-4">
+    {{ knp_pagination_render(voitures) }}
+</div>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+    const input = document.getElementById('searchInput');
+    const items = document.querySelectorAll('.voiture-item');
+
+    input.addEventListener('input', function () {
+        const terme = this.value.toLowerCase().trim();
+        items.forEach(function (item) {
+            const texte = item.dataset.search;
+            item.style.display = texte.includes(terme) ? '' : 'none';
+        });
+    });
+</script>
+{% endblock %}

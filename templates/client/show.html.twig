@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ client.prenom }} {{ client.nom }} — MarCar{% endblock %}
+{% block page_title %}<i class="bi bi-person"></i> {{ client.prenom }} {{ client.nom }}{% endblock %}
+
+{% block body %}
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm text-center">
+            <div class="card-body">
+                <div class="mc-avatar mx-auto mb-3" style="width:80px;height:80px;font-size:1.8rem;">
+                    {{ client.prenom|first|upper }}{{ client.nom|first|upper }}
+                </div>
+                <h5 class="mb-0">{{ client.prenom }} {{ client.nom }}</h5>
+                <p class="text-muted small">{{ client.nationalite }}</p>
+                <a href="tel:{{ client.telephone }}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-telephone"></i> {{ client.telephone }}</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted mb-3">Informations</h6>
+                <table class="table table-borderless mb-0">
+                    <tr><th style="width:200px;">CIN</th><td>{{ client.cin }}</td></tr>
+                    <tr><th>Date de naissance</th><td>{{ client.dateNaissance|date('d/m/Y') }}</td></tr>
+                    <tr><th>N° Permis</th><td>{{ client.numeroPermis }}</td></tr>
+                    <tr><th>Délivrance permis</th><td>{{ client.dateDelivrancePermis|date('d/m/Y') }}</td></tr>
+                    <tr><th>Email</th><td>{{ client.email|default('—') }}</td></tr>
+                    <tr><th>Adresse</th><td>{{ client.adresse }}, {{ client.ville }}</td></tr>
+                </table>
+            </div>
+        </div>
+        <div class="mt-3">
+            <a href="{{ path('app_client_edit', {id: client.id}) }}" class="btn btn-outline-primary"><i class="bi bi-pencil"></i> Modifier</a>
+            <a href="{{ path('app_client_index') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * { font-family: 'DejaVu Sans', sans-serif; }
+        @page { margin: 25px 35px; }
+        body { font-size: 11px; color: #222; line-height: 1.5; }
+
+        .header { border-bottom: 3px solid #14a4a0; padding-bottom: 12px; margin-bottom: 18px; }
+        .header table { width: 100%; }
+        .agence-nom { font-size: 22px; font-weight: bold; color: #0f2b46; }
+        .agence-nom span { color: #14a4a0; }
+        .agence-info { font-size: 10px; color: #555; margin-top: 4px; }
+        .doc-title { text-align: right; }
+        .doc-title h1 { font-size: 18px; color: #0f2b46; margin: 0; }
+        .doc-title .num { font-size: 11px; color: #14a4a0; font-weight: bold; }
+        .doc-title .date { font-size: 9px; color: #777; }
+
+        .section-title {
+            background: #0f2b46; color: #fff; padding: 5px 10px;
+            font-size: 11px; font-weight: bold; margin: 14px 0 8px; border-radius: 3px;
+        }
+        .info-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+        .info-table td { padding: 4px 8px; vertical-align: top; }
+        .info-table .label { color: #666; width: 40%; }
+        .info-table .value { font-weight: bold; color: #222; }
+
+        .two-cols { width: 100%; }
+        .two-cols td { width: 50%; vertical-align: top; padding: 0 8px; }
+
+        .box { border: 1px solid #ddd; border-radius: 4px; padding: 8px 10px; }
+
+        .recap { width: 100%; border-collapse: collapse; margin-top: 6px; }
+        .recap th { background: #f0f4f8; padding: 7px; text-align: left; font-size: 10px; border: 1px solid #dde5ec; }
+        .recap td { padding: 7px; border: 1px solid #dde5ec; }
+        .recap .total-row td { background: #14a4a0; color: #fff; font-weight: bold; font-size: 13px; }
+
+        .cgv { font-size: 8.5px; color: #444; text-align: justify; line-height: 1.4; }
+        .cgv ol { margin: 4px 0 0 14px; padding: 0; }
+        .cgv li { margin-bottom: 3px; }
+
+        .signatures { width: 100%; margin-top: 25px; }
+        .signatures td { width: 50%; text-align: center; padding: 10px; vertical-align: top; }
+        .sign-box { border: 1px solid #999; border-radius: 4px; height: 80px; margin-top: 6px; }
+        .sign-label { font-weight: bold; font-size: 10px; color: #0f2b46; }
+
+        .footer { margin-top: 18px; padding-top: 8px; border-top: 1px solid #ccc; text-align: center; font-size: 8px; color: #888; }
+    </style>
+</head>
+<body>
+
+    {# ===== EN-TÊTE ===== #}
+    <div class="header">
+        <table>
+            <tr>
+                <td style="width:60%;">
+                    <div class="agence-nom">Mar<span>Car</span></div>
+                    <div class="agence-info">
+                        {{ agence.nom }}<br>
+                        {{ agence.adresse }}<br>
+                        Tél : {{ agence.telephone }} · {{ agence.email }}<br>
+                        ICE : {{ agence.ice }} · RC : {{ agence.rc }}
+                    </div>
+                </td>
+                <td class="doc-title" style="width:40%;">
+                    <h1>CONTRAT DE LOCATION</h1>
+                    <div class="num">N° {{ location.id }}/{{ dateEmission|date('Y') }}</div>
+                    <div class="date">Émis le {{ dateEmission|date('d/m/Y') }}</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    {# ===== PARTIES ===== #}
+    <table class="two-cols">
+        <tr>
+            <td>
+                <div class="section-title">LE LOUEUR (Agence)</div>
+                <div class="box">
+                    <strong>{{ agence.nom }}</strong><br>
+                    Représentée par : {{ agence.responsable }}<br>
+                    {{ agence.adresse }}<br>
+                    Tél : {{ agence.telephone }}<br>
+                    ICE : {{ agence.ice }}
+                </div>
+            </td>
+            <td>
+                <div class="section-title">LE LOCATAIRE (Client)</div>
+                <div class="box">
+                    <strong>{{ location.client.prenom }} {{ location.client.nom }}</strong><br>
+                    CIN : {{ location.client.cin }}<br>
+                    Permis N° : {{ location.client.numeroPermis }}<br>
+                    (délivré le {{ location.client.dateDelivrancePermis|date('d/m/Y') }})<br>
+                    Tél : {{ location.client.telephone }}<br>
+                    {{ location.client.adresse }}, {{ location.client.ville }}
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    {# ===== VÉHICULE ===== #}
+    <div class="section-title">VÉHICULE LOUÉ</div>
+    <table class="info-table">
+        <tr>
+            <td class="label">Marque / Modèle :</td>
+            <td class="value">{{ location.voiture.marque }} {{ location.voiture.modele }}</td>
+            <td class="label">Immatriculation :</td>
+            <td class="value">{{ location.voiture.immatriculation }}</td>
+        </tr>
+        <tr>
+            <td class="label">Catégorie :</td>
+            <td class="value">{{ location.voiture.categorie.nom }}</td>
+            <td class="label">Carburant :</td>
+            <td class="value">{{ location.voiture.carburant }}</td>
+        </tr>
+        <tr>
+            <td class="label">Année :</td>
+            <td class="value">{{ location.voiture.annee }}</td>
+            <td class="label">Kilométrage départ :</td>
+            <td class="value">{{ location.voiture.kilometrage }} km</td>
+        </tr>
+    </table>
+
+    {# ===== DÉTAILS LOCATION ===== #}
+    <div class="section-title">CONDITIONS DE LA LOCATION</div>
+    <table class="recap">
+        <tr>
+            <th>Période</th>
+            <th>Prise en charge</th>
+            <th>Retour</th>
+            <th>Durée</th>
+        </tr>
+        <tr>
+            <td>{{ location.dateDebut|date('d/m/Y') }} → {{ location.dateFin|date('d/m/Y') }}</td>
+            <td>{{ location.lieuPriseEnCharge }}</td>
+            <td>{{ location.lieuRetour }}</td>
+            <td>{{ location.nombreJours }} jour(s)</td>
+        </tr>
+    </table>
+
+    <table class="recap" style="margin-top:8px;">
+        <tr>
+            <th style="width:60%;">Désignation</th>
+            <th style="text-align:right;">Détail</th>
+            <th style="text-align:right;">Montant</th>
+        </tr>
+        <tr>
+            <td>Prix de location par jour</td>
+            <td style="text-align:right;">{{ location.prixParJour }} MAD × {{ location.nombreJours }} j</td>
+            <td style="text-align:right;">{{ location.montantTotal }} MAD</td>
+        </tr>
+        <tr>
+            <td>Caution (restituée au retour du véhicule)</td>
+            <td style="text-align:right;">—</td>
+            <td style="text-align:right;">{{ location.caution }} MAD</td>
+        </tr>
+        <tr class="total-row">
+            <td colspan="2">MONTANT TOTAL DE LA LOCATION</td>
+            <td style="text-align:right;">{{ location.montantTotal }} MAD</td>
+        </tr>
+    </table>
+
+    {# ===== CONDITIONS GÉNÉRALES ===== #}
+    <div class="section-title">CONDITIONS GÉNÉRALES</div>
+    <div class="cgv">
+        <ol>
+            <li><strong>Objet :</strong> Le loueur met à disposition du locataire le véhicule désigné ci-dessus, que le locataire reconnaît avoir reçu en bon état de marche et de propreté.</li>
+            <li><strong>Durée :</strong> La location est consentie pour la période indiquée. Tout dépassement doit faire l'objet d'un accord écrit préalable et sera facturé au tarif journalier en vigueur.</li>
+            <li><strong>Permis de conduire :</strong> Le locataire déclare être titulaire d'un permis de conduire valide depuis plus d'un an et s'engage à conduire personnellement le véhicule.</li>
+            <li><strong>Utilisation :</strong> Le véhicule ne peut être sous-loué. Il est interdit de l'utiliser pour le transport rémunéré de personnes, les compétitions, ou la conduite en état d'ivresse ou sous stupéfiants.</li>
+            <li><strong>Carburant :</strong> Le véhicule est livré avec un niveau de carburant donné et doit être restitué avec le même niveau, faute de quoi le complément sera facturé.</li>
+            <li><strong>Caution :</strong> Une caution de {{ location.caution }} MAD est versée à la prise du véhicule. Elle est restituée au retour, déduction faite des éventuels dommages, contraventions ou frais.</li>
+            <li><strong>Assurance :</strong> Le véhicule est assuré au tiers. Les dommages causés par la faute du locataire restent à sa charge dans la limite de la franchise.</li>
+            <li><strong>Pannes / Accidents :</strong> En cas d'accident, le locataire doit immédiatement prévenir le loueur et établir un constat. En cas de vol, une déclaration à la police est obligatoire.</li>
+            <li><strong>Contraventions :</strong> Toute amende ou contravention pendant la durée de location est à la charge exclusive du locataire.</li>
+            <li><strong>Restitution :</strong> Le véhicule doit être restitué au lieu et à la date convenus, dans l'état initial. Tout retard non signalé pourra entraîner des pénalités.</li>
+            <li><strong>Litiges :</strong> En cas de litige, et à défaut d'accord amiable, les tribunaux compétents de {{ agence.ville }} seront seuls compétents.</li>
+        </ol>
+    </div>
+
+    {# ===== SIGNATURES ===== #}
+    <table class="signatures">
+        <tr>
+            <td>
+                <div class="sign-label">LE LOUEUR</div>
+                <div style="font-size:9px; color:#666;">{{ agence.responsable }}</div>
+                <div class="sign-box"></div>
+            </td>
+            <td>
+                <div class="sign-label">LE LOCATAIRE</div>
+                <div style="font-size:9px; color:#666;">Lu et approuvé — {{ location.client.prenom }} {{ location.client.nom }}</div>
+                <div class="sign-box"></div>
+            </td>
+        </tr>
+    </table>
+
+    <div class="footer">
+        {{ agence.nom }} — {{ agence.adresse }} — Tél : {{ agence.telephone }} — ICE : {{ agence.ice }} — RC : {{ agence.rc }}<br>
+        Contrat généré électroniquement le {{ dateEmission|date('d/m/Y à H:i') }}
+    </div>
+
+</body>
+</html>

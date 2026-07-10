@@ -1,0 +1,29 @@
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+        <div class="row g-3">
+            <div class="col-md-4">{{ form_label(form.marque) }} {{ form_widget(form.marque) }}</div>
+            <div class="col-md-4">{{ form_label(form.modele) }} {{ form_widget(form.modele) }}</div>
+            <div class="col-md-4">{{ form_label(form.immatriculation) }} {{ form_widget(form.immatriculation) }}</div>
+
+            <div class="col-md-3">{{ form_label(form.annee) }} {{ form_widget(form.annee) }}</div>
+            <div class="col-md-3">{{ form_label(form.couleur) }} {{ form_widget(form.couleur) }}</div>
+            <div class="col-md-3">{{ form_label(form.carburant) }} {{ form_widget(form.carburant) }}</div>
+            <div class="col-md-3">{{ form_label(form.transmission) }} {{ form_widget(form.transmission) }}</div>
+
+            <div class="col-md-3">{{ form_label(form.nombrePlaces) }} {{ form_widget(form.nombrePlaces) }}</div>
+            <div class="col-md-3">{{ form_label(form.kilometrage) }} {{ form_widget(form.kilometrage) }}</div>
+            <div class="col-md-3">{{ form_label(form.prixParJour) }} {{ form_widget(form.prixParJour) }}</div>
+            <div class="col-md-3">{{ form_label(form.statut) }} {{ form_widget(form.statut) }}</div>
+
+            <div class="col-md-6">{{ form_label(form.categorie) }} {{ form_widget(form.categorie) }}</div>
+            <div class="col-md-6">{{ form_label(form.photoFile) }} {{ form_widget(form.photoFile) }}</div>
+        </div>
+
+        <div class="mt-4">
+            <button class="btn btn-mc"><i class="bi bi-check-lg"></i> Enregistrer</button>
+            <a href="{{ path('app_voiture_index') }}" class="btn btn-outline-secondary">Annuler</a>
+        </div>
+        {{ form_end(form) }}
+    </div>
+</div>

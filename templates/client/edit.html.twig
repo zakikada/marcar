@@ -1,0 +1,6 @@
+{% extends 'base.html.twig' %}
+{% block title %}Modifier client — MarCar{% endblock %}
+{% block page_title %}<i class="bi bi-pencil"></i> Modifier : {{ client.prenom }} {{ client.nom }}{% endblock %}
+{% block body %}
+    {{ include('client/_form.html.twig') }}
+{% endblock %}

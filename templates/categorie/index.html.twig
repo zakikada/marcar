@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+{% block title %}Catégories — MarCar{% endblock %}
+{% block page_title %}<i class="bi bi-tags"></i> Catégories{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-end mb-3">
+    <a href="{{ path('app_categorie_new') }}" class="btn btn-mc"><i class="bi bi-plus-lg"></i> Nouvelle catégorie</a>
+</div>
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Nom</th><th>Description</th><th>Voitures</th><th class="text-end">Actions</th></tr></thead>
+            <tbody>
+            {% for c in categories %}
+                <tr>
+                    <td class="fw-semibold">{{ c.nom }}</td>
+                    <td class="text-muted">{{ c.description|default('—') }}</td>
+                    <td><span class="badge bg-secondary">{{ c.voitures|length }}</span></td>
+                    <td class="text-end">
+                        <a href="{{ path('app_categorie_edit', {id: c.id}) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form method="post" action="{{ path('app_categorie_delete', {id: c.id}) }}" onsubmit="return confirm('Supprimer ?');" class="d-inline">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ c.id) }}">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4" class="text-center text-muted py-4">Aucune catégorie. Commencez par en créer une.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

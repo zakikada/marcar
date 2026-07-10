@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+{% block title %}Location #{{ location.id }} — MarCar{% endblock %}
+{% block page_title %}<i class="bi bi-calendar-check"></i> Location #{{ location.id }}{% endblock %}
+
+{% block body %}
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0">Détails de la location</h5>
+                    {% set c = {'Réservée':'info','En cours':'warning','Terminée':'success','Annulée':'secondary'} %}
+                    <span class="badge bg-{{ c[location.statut] ?? 'secondary' }} fs-6">{{ location.statut }}</span>
+                </div>
+                <table class="table table-borderless">
+                    <tr><th style="width:220px;">Voiture</th><td>{{ location.voiture.marque }} {{ location.voiture.modele }} ({{ location.voiture.immatriculation }})</td></tr>
+                    <tr><th>Client</th><td>{{ location.client.prenom }} {{ location.client.nom }} — {{ location.client.telephone }}</td></tr>
+                    <tr><th>Période</th><td>{{ location.dateDebut|date('d/m/Y') }} → {{ location.dateFin|date('d/m/Y') }} ({{ location.nombreJours }} jours)</td></tr>
+                    <tr><th>Prise en charge</th><td>{{ location.lieuPriseEnCharge }}</td></tr>
+                    <tr><th>Retour</th><td>{{ location.lieuRetour }}</td></tr>
+                    <tr><th>Prix / jour</th><td>{{ location.prixParJour }} MAD</td></tr>
+                    <tr><th>Caution</th><td>{{ location.caution }} MAD</td></tr>
+                    <tr><th>Montant total</th><td class="fw-bold fs-5" style="color:var(--mc-primary);">{{ location.montantTotal }} MAD</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-body">
+                <h6 class="text-muted mb-3">Changer le statut</h6>
+                <div class="d-grid gap-2">
+                    <a href="{{ path('app_location_statut', {id: location.id, statut: 'En cours'}) }}" class="btn btn-outline-warning btn-sm"><i class="bi bi-play-circle"></i> Démarrer (En cours)</a>
+                    <a href="{{ path('app_location_statut', {id: location.id, statut: 'Terminée'}) }}" class="btn btn-outline-success btn-sm"><i class="bi bi-check-circle"></i> Terminer</a>
+                    <a href="{{ path('app_location_statut', {id: location.id, statut: 'Annulée'}) }}" class="btn btn-outline-secondary btn-sm" onclick="return confirm('Annuler cette location ?');"><i class="bi bi-x-circle"></i> Annuler</a>
+                </div>
+            </div>
+        </div>
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h6 class="text-muted mb-3">Actions</h6>
+                <div class="d-grid gap-2">
+    
+                    <a href="{{ path('app_location_contrat', {id: location.id}) }}" class="btn btn-mc btn-sm" target="_blank">
+                        <i class="bi bi-file-earmark-pdf"></i> Télécharger le contrat PDF
+                    </a>
+                    <a href="{{ path('app_location_edit', {id: location.id}) }}" class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil"></i> Modifier</a>
+                    <a href="{{ path('app_location_index') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Retour</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

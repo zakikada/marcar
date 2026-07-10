@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+{% block title %}Contrats — MarCar{% endblock %}
+{% block page_title %}<i class="bi bi-file-earmark-text"></i> Contrats de location{% endblock %}
+
+{% block body %}
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-2 align-items-center">
+            <div class="col-md-9">
+                <input type="text" name="q" id="searchInput" value="{{ q }}" class="form-control" placeholder="Voiture, client, immatriculation..." autocomplete="off">
+            </div>
+            <div class="col-md-3">
+                <button class="btn btn-mc w-100"><i class="bi bi-search"></i> Rechercher</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-body">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Contrat N°</th><th>Voiture</th><th>Client</th><th>Période</th><th>Montant</th><th>Statut</th><th class="text-end">Contrat</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for l in contrats %}
+                <tr class="contrat-item" data-search="{{ (l.voiture.marque ~ ' ' ~ l.voiture.modele ~ ' ' ~ l.voiture.immatriculation ~ ' ' ~ l.client.prenom ~ ' ' ~ l.client.nom ~ ' #' ~ l.id)|lower }}">
+                    <td class="fw-semibold">N° {{ l.id }}/{{ l.dateDebut|date('Y') }}</td>
+                    <td>{{ l.voiture.marque }} {{ l.voiture.modele }}<br><small class="text-muted">{{ l.voiture.immatriculation }}</small></td>
+                    <td>{{ l.client.prenom }} {{ l.client.nom }}</td>
+                    <td><small>{{ l.dateDebut|date('d/m/Y') }} → {{ l.dateFin|date('d/m/Y') }}</small></td>
+                    <td class="fw-bold" style="color:var(--mc-primary);">{{ l.montantTotal }} MAD</td>
+                    <td>
+                        {% set c = {'Réservée':'info','En cours':'warning','Terminée':'success','Annulée':'secondary'} %}
+                        <span class="badge bg-{{ c[l.statut] ?? 'secondary' }}">{{ l.statut }}</span>
+                    </td>
+                    <td class="text-end">
+                        <a href="{{ path('app_location_contrat', {id: l.id}) }}" class="btn btn-sm btn-mc" target="_blank">
+                            <i class="bi bi-file-earmark-pdf"></i> Télécharger
+                        </a>
+                        <a href="{{ path('app_location_show', {id: l.id}) }}" class="btn btn-sm btn-outline-secondary">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7" class="text-center text-muted py-4">Aucun contrat disponible.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="d-flex justify-content-center mt-4">
+    {{ knp_pagination_render(contrats) }}
+</div>
+{% endblock %}
+
+{% block javascripts %}
+{{ parent() }}
+<script>
+    const input = document.getElementById('searchInput');
+    const rows = document.querySelectorAll('.contrat-item');
+
+    input.addEventListener('input', function () {
+        const terme = this.value.toLowerCase().trim();
+        rows.forEach(function (row) {
+            const texte = row.dataset.search;
+            row.style.display = texte.includes(terme) ? '' : 'none';
+        });
+    });
+</script>
+{% endblock %}
